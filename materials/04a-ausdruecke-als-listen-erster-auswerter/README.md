@@ -1,6 +1,6 @@
 <!--
 author:   Cédric Vogel
-version:  1.0.2
+version:  1.0.3
 license:  CC BY-SA 4.0
 language: de
 narrator: Deutsch Female
@@ -317,6 +317,7 @@ Wir verfolgen den Aufruf `berechnen("1 + 2")` im Visualizer, im Modus «Kasten»
 ```python
 from parser import parse, ist_liste
 
+# Visualizer: in einem Schritt
 def ist_ausgewertet(baum):
     if ist_liste(baum):
         return False

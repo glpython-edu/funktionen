@@ -1,6 +1,6 @@
 <!--
 author:   Cédric Vogel
-version:  1.0.2
+version:  1.0.4
 license:  CC BY-SA 4.0
 language: de
 narrator: Deutsch Female
@@ -316,6 +316,7 @@ Wir verfolgen den Aufruf `berechnen("1 + 2")` im Visualizer, im Modus «Kasten»
 ```python
 from parser import parse, ist_liste
 
+# Visualizer: in einem Schritt
 def ist_ausgewertet(baum):
     if ist_liste(baum):
         return False
@@ -737,6 +738,8 @@ def auswerten(baum):
 
 </details>
 
+Auf Papier ersetzen Sie einen Aufruf wie bisher durch den Ausdruck nach dem `return`, das ausgeführt wird. Welches `return` das ist, entscheiden Sie im Kopf; den Grund können Sie als Kommentar notieren, z. B. `# ist_ausgewertet ist False`. Dabei setzen Sie gleich die Werte ein: für `baum[0]` den Wert an Adresse 0. Das gehört zum selben Schritt. Rechnungen und Aufrufe bleiben stehen und kommen danach dran, je ein →.
+
 `auswerten(['+', 4, 5])`
 
 ```text
@@ -745,14 +748,15 @@ auswerten(['+', 4, 5])
 ```
 @Notiz
 
-Welcher Ausdruck steht nach dem **zweiten** Schritt?
+Welcher Ausdruck steht nach dem **ersten** →?
 
-- [(X)] `operator_anwenden('+', ['+', 4, 5][1], ['+', 4, 5][2])`
-- [( )] `operator_anwenden(0, ['+', 4, 5][1], ['+', 4, 5][2])`
-- [( )] `operator_anwenden('+', 4, 5)`
+- [(X)] `operator_anwenden('+', 4, 5)`
+- [( )] `operator_anwenden(0, 1, 2)`
+- [( )] `operator_anwenden(baum[0], baum[1], baum[2])`
+- [( )] `9`
 **************************************************
 
-Der erste Schritt ersetzt den Aufruf durch den Ausdruck nach dem `return`, das ausgeführt wird – mit der Liste an der Stelle von `baum`. Der zweite wertet das erste Argument aus: `['+', 4, 5][0]` ist der **Wert** an Adresse 0, also `'+'` – nicht die Adresse `0`. Und jeder Index ist ein eigener Schritt, deshalb steht `operator_anwenden('+', 4, 5)` erst zwei Schritte später.
+`ist_ausgewertet(['+', 4, 5])` ist `False`, also wird der Aufruf durch den Ausdruck nach dem zweiten `return` ersetzt, mit den Werten an der Stelle von `baum[0]`, `baum[1]` und `baum[2]`. `baum[0]` ist der **Wert** an Adresse 0, also `'+'` – nicht die Adresse `0`. Die dritte Option setzt die Werte nicht ein. Die vierte überspringt `operator_anwenden`: Auch dieser Aufruf ist ein eigener Schritt.
 
 **************************************************
 
@@ -763,15 +767,12 @@ Welchen Wert hat `auswerten(['+', 4, 5])`?
 
 ```text
 auswerten(['+', 4, 5])
-→ operator_anwenden(['+', 4, 5][0], ['+', 4, 5][1], ['+', 4, 5][2])   # ist_ausgewertet ist False
-→ operator_anwenden('+', ['+', 4, 5][1], ['+', 4, 5][2])
-→ operator_anwenden('+', 4, ['+', 4, 5][2])
-→ operator_anwenden('+', 4, 5)
-→ 4 + 5                                                               # op == "+" ist True
+→ operator_anwenden('+', 4, 5)   # ist_ausgewertet ist False
+→ 4 + 5                          # op == "+" ist True
 → 9
 ```
 
-Vergleichen Sie Ihre Kette Schritt für Schritt mit dem Visualizer – **›** geht einen Schritt weiter, **‹** einen zurück. Im Kasten steht `baum[0]` statt `['+', 4, 5][0]`; die Schritte sind dieselben.
+Vergleichen Sie Ihre Kette mit dem Visualizer – **›** geht einen Schritt weiter, **‹** einen zurück. Im Kasten sehen Sie auch, was Sie im Kopf ausrechnen, und wann Python es tut: wie `ist_ausgewertet` entscheidet und wie `baum[0]` zu `'+'` wird. Der Kasten `auswerten` bleibt offen, bis `operator_anwenden` seinen Wert zurückgegeben hat; in der Kette ist der Aufruf schon im ersten Schritt ersetzt.
 
 ```python
 from parser import ist_liste

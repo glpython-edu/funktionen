@@ -1,6 +1,6 @@
 <!--
 author:   Cédric Vogel
-version:  1.0.4
+version:  1.0.5
 license:  CC BY-SA 4.0
 language: de
 narrator: Deutsch Female
@@ -105,6 +105,15 @@ Welcher Ausdruck steht nach dem **ersten** Schritt?
 - [(X)] `2 + 12`
 - [( )] `5 * 4`
 - [( )] `14`
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 1) hinweis = "Noch nicht: Python rechnet nicht einfach von links nach rechts. Welche Rechnung kommt bei Punkt vor Strich zuerst?"
+if (wahl === 2) hinweis = "Noch nicht: Gefragt ist nur der erste Schritt – ein Schritt rechnet genau eine Operation."
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 0)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 `*` hat Vorrang vor `+`: Zuerst wird `3 * 4` ausgewertet. Wer von links nach rechts rechnet, erhält `5 * 4`. Und `14` sind zwei Schritte auf einmal.
@@ -208,6 +217,15 @@ Hier wird `*` zuletzt berechnet, also steht `*` oben. Die Klammern selbst kommen
 - [(X)] <!-- data-baum="['-', 7, ['*', 2, 3]]" -->![Baum mit - oben, links 7, rechts ein Teilbaum * mit 2 und 3](assets/baum/7-minus-2-mal-3.svg)
 - [( )] <!-- data-baum="['*', ['-', 7, 2], 3]" -->![Baum mit * oben, links ein Teilbaum - mit 7 und 2, rechts 3](assets/baum/7-minus-2-dann-mal-3.svg)
 - [( )] <!-- data-baum="['-', ['*', 2, 3], 7]" -->![Baum mit - oben, links ein Teilbaum * mit 2 und 3, rechts 7](assets/baum/2-mal-3-minus-7.svg)
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 1) hinweis = "Noch nicht: Oben im Baum steht der Operator, der zuletzt berechnet wird. Welche Rechnung kommt zuerst dran?"
+if (wahl === 2) hinweis = "Noch nicht: Die Reihenfolge zählt – im Baum steht links, was im Ausdruck links steht."
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 0)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 `*` hat Vorrang, also wird `-` zuletzt berechnet und steht oben. Der zweite Baum rechnet von links nach rechts – das wäre `(7 - 2) * 3`. Im dritten sind links und rechts vertauscht: Er rechnet `2 * 3 - 7`, und das gibt `-1` statt `1`.
@@ -271,6 +289,15 @@ Dann steht in `baum` die Liste `['+', 2, ['*', 3, 4]]`. An Adresse 0 steht der O
 - [(X)] `2`
 - [( )] `'+'`
 - [( )] `['*', 3, 4]`
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 1) hinweis = "Noch nicht: Die Adressen beginnen bei 0, nicht bei 1."
+if (wahl === 2) hinweis = "Noch nicht: Zählen Sie die Adressen ab 0 – welche Adresse hat dieser Teilbaum?"
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 0)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 An Adresse 1 steht der linke Teil: `2`. Der Operator steht an Adresse **0**.
@@ -352,6 +379,16 @@ berechnen("1 + 2")
 - [(X)] `"1 + 2"` ist schon ausgewertet.
 - [( )] Python rechnet `1 + 2` erst aus, wenn `parse` den Text braucht.
 - [( )] Python rechnet `1 + 2` schon aus, der Visualizer zeigt diesen Schritt nur nicht.
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 0) hinweis = "Noch nicht: «Argumente zuerst» gilt auch hier. Was für ein Wert ist \"1 + 2\" mit den Anführungszeichen?"
+if (wahl === 2) hinweis = "Noch nicht: Zwischen den Anführungszeichen steht Text, kein Ausdruck. Rechnet Python in einem Text?"
+if (wahl === 3) hinweis = "Noch nicht: Zwischen den Anführungszeichen steht Text, kein Ausdruck. Rechnet Python in einem Text?"
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 1)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 Die Anführungszeichen machen `"1 + 2"` zu einem Text, und ein Text ist ein Wert – wie `3` oder `['+', 1, 2]`. Das Argument ist also schon ausgewertet; «Argumente zuerst» hat hier nichts zu tun. Für Python ist das `+` darin nur ein Zeichen. Was es bedeutet, findet erst `parse` heraus, und ausgerechnet wird es in `operator_anwenden`.
@@ -408,6 +445,15 @@ Was passiert bei `auswerten(['+', 2, ['*', 3, 4]])`?
 - [( )] `14`
 - [( )] `None`, weil `operator_anwenden` den Operator `*` nicht kennt
 - [(X)] eine Fehlermeldung
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 0) hinweis = "Noch nicht: auswerten gibt die drei Teile unverändert weiter. Was kommt bei operator_anwenden an der Stelle von y an?"
+if (wahl === 1) hinweis = "Noch nicht: Schauen Sie, welcher Operator bei operator_anwenden ankommt – und was an der Stelle von y."
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 2)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 `auswerten` gibt die drei Teile direkt an `operator_anwenden` weiter, also rechnet Python `2 + ['*', 3, 4]` – eine Zahl plus eine Liste. Bis zum `*` kommt der Auswerter gar nicht:
@@ -481,6 +527,15 @@ Das Ziel dieser Aufgabe ist es, einen Ausdruck sicher in seinen Ausdrucksbaum zu
 - [(X)] <!-- data-baum="['+', ['*', 2, 3], 4]" -->![Baum mit + oben, links ein Teilbaum * mit 2 und 3, rechts 4](assets/baum/a1-2-mal-3-plus-4.svg)
 - [( )] <!-- data-baum="['*', 2, ['+', 3, 4]]" -->![Baum mit * oben, links 2, rechts ein Teilbaum + mit 3 und 4](assets/baum/a1-2-mal-3-plus-4-rechts.svg)
 - [( )] <!-- data-baum="['+', 4, ['*', 2, 3]]" -->![Baum mit + oben, links 4, rechts ein Teilbaum * mit 2 und 3](assets/baum/a1-4-plus-2-mal-3.svg)
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 1) hinweis = "Noch nicht: Oben im Baum steht der Operator, der zuletzt berechnet wird. Welche Rechnung kommt zuerst dran?"
+if (wahl === 2) hinweis = "Noch nicht: Die Reihenfolge zählt – im Baum steht links, was im Ausdruck links steht."
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 0)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 `*` hat Vorrang, `+` wird zuletzt berechnet und steht oben. Der zweite Baum gehört zu `2 * (3 + 4)`. Der dritte hat denselben Wert, aber links und rechts vertauscht – er gehört zu `4 + 2 * 3`. Ein Baum hält die Reihenfolge fest, in der die Teile stehen.
@@ -492,6 +547,15 @@ Was ist `2 * 3 + 4` als Liste?
 - [( )] `['*', 2, ['+', 3, 4]]`
 - [( )] `['+', 4, ['*', 2, 3]]`
 - [(X)] `['+', ['*', 2, 3], 4]`
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 0) hinweis = "Noch nicht: Oben im Baum steht der Operator, der zuletzt berechnet wird. Welche Rechnung kommt zuerst dran?"
+if (wahl === 1) hinweis = "Noch nicht: Die Reihenfolge zählt – im Baum steht links, was im Ausdruck links steht."
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 2)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 Zuerst der Operator an der Wurzel, `'+'`, dann der linke Teil – der Teilbaum `['*', 2, 3]` – und zuletzt der rechte, `4`: `['+', ['*', 2, 3], 4]`.
@@ -503,6 +567,15 @@ Zuerst der Operator an der Wurzel, `'+'`, dann der linke Teil – der Teilbaum `
 - [( )] <!-- data-baum="['-', 8, ['*', 2, 3]]" -->![Baum mit - oben, links 8, rechts ein Teilbaum * mit 2 und 3](assets/baum/a1-8-minus-2-mal-3.svg)
 - [(X)] <!-- data-baum="['*', ['-', 8, 2], 3]" -->![Baum mit * oben, links ein Teilbaum - mit 8 und 2, rechts 3](assets/baum/a1-klammer-8-minus-2-mal-3.svg)
 - [( )] <!-- data-baum="['*', 3, ['-', 8, 2]]" -->![Baum mit * oben, links 3, rechts ein Teilbaum - mit 8 und 2](assets/baum/a1-3-mal-klammer-8-minus-2.svg)
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 0) hinweis = "Noch nicht: Die Klammer wird zuerst berechnet. Welcher Operator wird also zuletzt berechnet?"
+if (wahl === 2) hinweis = "Noch nicht: Die Reihenfolge zählt – im Baum steht links, was im Ausdruck links steht."
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 1)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 Die Klammern sagen: zuerst `8 - 2`. Also wird `*` zuletzt berechnet und steht oben. Der erste Baum übersieht die Klammern – er gehört zu `8 - 2 * 3` und ergibt `2` statt `18`.
@@ -514,6 +587,15 @@ Was ist `(8 - 2) * 3` als Liste?
 - [( )] `['*', 3, ['-', 8, 2]]`
 - [(X)] `['*', ['-', 8, 2], 3]`
 - [( )] `['-', 8, ['*', 2, 3]]`
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 0) hinweis = "Noch nicht: Die Reihenfolge zählt – im Baum steht links, was im Ausdruck links steht."
+if (wahl === 2) hinweis = "Noch nicht: Die Klammer wird zuerst berechnet. Welcher Operator wird also zuletzt berechnet?"
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 1)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 Oben steht `'*'`, links der Teilbaum für `8 - 2`, rechts `3`: `['*', ['-', 8, 2], 3]`.
@@ -527,6 +609,15 @@ Bei den nächsten beiden Ausdrücken wählen Sie die Liste direkt.
 - [(X)] `['*', 2, ['**', 3, 2]]`
 - [( )] `['*', ['**', 3, 2], 2]`
 - [( )] `['**', ['*', 2, 3], 2]`
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 1) hinweis = "Noch nicht: Die Reihenfolge zählt – im Baum steht links, was im Ausdruck links steht."
+if (wahl === 2) hinweis = "Noch nicht: ** wird vor * berechnet. Welcher Operator wird also zuletzt berechnet?"
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 0)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 `**` hat Vorrang vor `*`: zuerst `3 ** 2`, dann `2 * 9`. Oben steht also `*`, rechts der Teilbaum für `3 ** 2`: `['*', 2, ['**', 3, 2]]`. In der zweiten Liste sind links und rechts vertauscht – sie gehört zu `3 ** 2 * 2`. Die dritte rechnet von links nach rechts: `(2 * 3) ** 2` ergibt `36` statt `18`.
@@ -541,6 +632,15 @@ Bei den nächsten beiden Ausdrücken wählen Sie die Liste direkt.
 - [( )] `['-', 3, ['-', 10, 4]]`
 - [(X)] `['-', ['-', 10, 4], 3]`
 - [( )] `['-', 10, ['-', 4, 3]]`
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 0) hinweis = "Noch nicht: Die Reihenfolge zählt – im Baum steht links, was im Ausdruck links steht."
+if (wahl === 2) hinweis = "Noch nicht: Bei gleichen Operatoren rechnet Python von links nach rechts. Welche Subtraktion kommt zuerst dran?"
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 1)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 Gleiche Operatoren rechnet Python von links nach rechts: zuerst `10 - 4`, dann `6 - 3`. Das zweite `-` wird zuletzt berechnet und steht oben, mit `10 - 4` als linkem Teil: `['-', ['-', 10, 4], 3]`. Die dritte Liste rechnet `10 - (4 - 3)` und ergibt `9` statt `3`. In der ersten sind links und rechts vertauscht – sie gehört zu `3 - (10 - 4)`.
@@ -738,7 +838,7 @@ def auswerten(baum):
 
 </details>
 
-Auf Papier ersetzen Sie einen Aufruf wie bisher durch den Ausdruck nach dem `return`, das ausgeführt wird. Welches `return` das ist, entscheiden Sie im Kopf; den Grund können Sie als Kommentar notieren, z. B. `# ist_ausgewertet ist False`. Dabei setzen Sie gleich die Werte ein: für `baum[0]` den Wert an Adresse 0. Das gehört zum selben Schritt. Rechnungen und Aufrufe bleiben stehen und kommen danach dran, je ein →.
+Auf Papier ersetzen Sie einen Aufruf wie bisher durch den Ausdruck nach dem `return`, das ausgeführt wird. Welches `return` das ist, entscheiden Sie im Kopf; den Grund können Sie als Kommentar notieren, z. B. `# ist_ausgewertet ist False`. Dabei setzen Sie gleich die Werte ein: für `baum[0]` den Wert an Adresse 0. Das gehört zum selben Schritt. Warum? `baum` gibt es nur innerhalb von `auswerten`. Sobald der Aufruf ersetzt ist, sind wir nicht mehr in `auswerten` – in der Kette wäre dann nicht klar, welchen Wert `baum` hat. Deshalb stehen in einer Kette keine lokalen Variablen, nur Werte. Rechnungen und Aufrufe bleiben stehen und kommen danach dran, je ein →.
 
 `auswerten(['+', 4, 5])`
 
@@ -754,6 +854,15 @@ Welcher Ausdruck steht nach dem **ersten** →?
 - [( )] `operator_anwenden(0, 1, 2)`
 - [( )] `operator_anwenden(baum[0], baum[1], baum[2])`
 - [( )] `9`
+<script>
+let roh = @input
+let wahl = Array.isArray(roh) ? roh.indexOf(1) : roh
+let hinweis = ""
+if (wahl === 1) hinweis = "Noch nicht: baum[0] ist der Wert an Adresse 0, nicht die Adresse selbst."
+if (wahl === 2) hinweis = "Noch nicht: baum ist ein Name, den es nur in auswerten gibt. In der Kette sind wir nach dem ersten → nicht mehr in auswerten – also gehört an die Stelle von baum[0] gleich sein Wert. Was steht in ['+', 4, 5] an Adresse 0?"
+setTimeout(() => hinweis ? send.lia(hinweis, [], false) : send.lia(String(wahl === 0)), 0)
+"LIA: wait"
+</script>
 **************************************************
 
 `ist_ausgewertet(['+', 4, 5])` ist `False`, also wird der Aufruf durch den Ausdruck nach dem zweiten `return` ersetzt, mit den Werten an der Stelle von `baum[0]`, `baum[1]` und `baum[2]`. `baum[0]` ist der **Wert** an Adresse 0, also `'+'` – nicht die Adresse `0`. Die dritte Option setzt die Werte nicht ein. Die vierte überspringt `operator_anwenden`: Auch dieser Aufruf ist ein eigener Schritt.
